@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diogo Schott — Ciência da Computação · UDESC</title>
+<meta name="description" content="Portfólio de Diogo Schott: enxames de drones, sistemas de baixo nível (eBPF/XDP), computação gráfica e visão computacional.">
+<meta property="og:title" content="Diogo Schott — Portfólio">
+<meta property="og:description" content="Enxames de drones, eBPF/XDP, computação gráfica e visão computacional.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/163169099?v=4">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/163169099?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f0e; --bg2:#111715; --line:#1f2a27; --line2:#2b3a36;
+    --fg:#e6ece9; --muted:#8a9a95; --dim:#5d6b67;
+    --accent:#7cf5b0; --accent2:#f5c86c; --accent3:#7cc4f5;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'IBM Plex Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,15,14,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .links a:hover{color:var(--accent)}
+  .links a::before{content:"./";color:var(--dim)}
+
+  .lang{display:flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+  .lang button{font-family:var(--mono);font-size:11px;background:none;color:var(--muted);border:none;padding:6px 10px;cursor:pointer;transition:.2s}
+  .lang button:hover{color:var(--fg)}
+  .lang button.on{background:var(--accent);color:#06120c;font-weight:600}
+  nav .right{display:flex;align-items:center;gap:28px}
+
+  /* HERO */
+  header{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  #swarm{position:absolute;inset:0;width:100%;height:100%}
+  .hero{position:relative;z-index:2;padding-top:60px;pointer-events:none}
+  .hero > *{pointer-events:auto}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--line2);background:rgba(17,23,21,.8);padding:6px 12px;border-radius:2px;margin-bottom:28px}
+  .tag i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;font-weight:600;letter-spacing:-.03em;max-width:860px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{margin-top:24px;max-width:560px;font-size:18px;color:var(--muted);font-weight:300}
+  .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:13px;padding:12px 20px;border:1px solid var(--line2);background:rgba(17,23,21,.85);transition:.2s;border-radius:2px}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#06120c;border-color:var(--accent);font-weight:600}
+  .btn.primary:hover{background:transparent;color:var(--accent)}
+  .hint{position:absolute;bottom:26px;right:28px;z-index:2;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  /* SECTIONS */
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.02em}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start}
+  .avatar{width:240px;height:240px;border:1px solid var(--line2);padding:8px;position:relative}
+  .avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.05)}
+  .avatar::after{content:"";position:absolute;inset:-1px;border:1px solid var(--accent);clip-path:polygon(0 0,22% 0,22% 2px,2px 2px,2px 22%,0 22%,0 0,100% 78%,100% 100%,78% 100%,78% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 78%)}
+  .about p{color:var(--muted);font-size:17px;margin-bottom:18px;max-width:640px}
+  .about p strong{color:var(--fg);font-weight:500}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px;max-width:640px}
+  .facts div{background:var(--bg);padding:16px 18px}
+  .facts b{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+  .facts span{font-size:15px}
+
+  /* AREAS */
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .area{background:var(--bg);padding:34px 30px;transition:.25s}
+  .area:hover{background:var(--bg2)}
+  .area .ico{font-family:var(--mono);font-size:22px;margin-bottom:22px}
+  .area h3{font-size:20px;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
+  .area p{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line2);color:var(--muted);border-radius:2px}
+  .c1 .ico{color:var(--accent)} .c2 .ico{color:var(--accent3)} .c3 .ico{color:var(--accent2)}
+
+  /* PROJECTS */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .filters button{font-family:var(--mono);font-size:12px;background:none;color:var(--muted);border:1px solid var(--line2);padding:7px 14px;cursor:pointer;border-radius:2px;transition:.2s}
+  .filters button:hover{color:var(--fg)}
+  .filters button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{border:1px solid var(--line);background:var(--bg2);padding:28px;display:flex;flex-direction:column;transition:.25s;position:relative}
+  .card:hover{border-color:var(--line2);transform:translateY(-3px)}
+  .card.featured{grid-column:span 2;border-color:#24413a;background:linear-gradient(135deg,#0f1b17 0%,var(--bg2) 60%)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  .card .cat{color:var(--accent)}
+  .card[data-cat="sistemas"] .cat{color:var(--accent3)}
+  .card[data-cat="grafica"] .cat{color:var(--accent2)}
+  .card[data-cat="software"] .cat{color:#c9a7f5}
+  .card h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:22px;flex:1}
+  .card.featured h3{font-size:28px}
+  .card.featured p{font-size:16px;max-width:760px}
+  .card .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .card .go{font-family:var(--mono);font-size:12px;color:var(--fg);border-bottom:1px solid var(--line2);padding-bottom:2px;white-space:nowrap}
+  .card .go:hover{color:var(--accent);border-color:var(--accent)}
+  .card .soon{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .card.hide{display:none}
+  .highlights{display:flex;gap:28px;margin:0 0 22px;flex-wrap:wrap}
+  .highlights div{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .highlights b{display:block;color:var(--accent);font-size:20px;font-weight:500}
+
+  /* CONTACT */
+  .contact{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+  .contact h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05}
+  .contact h2 em{font-style:normal;color:var(--accent)}
+  .contact p{color:var(--muted);margin-top:18px;font-size:17px;max-width:460px}
+  .clist{border:1px solid var(--line)}
+  .clist a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px;transition:.2s}
+  .clist a:last-child{border-bottom:none}
+  .clist a:hover{background:var(--bg2);color:var(--accent)}
+  .clist a span{color:var(--dim);font-size:12px}
+
+  footer{padding:34px 0;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .links{display:none}
+    .about,.contact{grid-template-columns:1fr;gap:36px}
+    .areas{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .card.featured{grid-column:span 1}
+    .facts{grid-template-columns:1fr}
+    section{padding:80px 0}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.tag i{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">diogo<span>.</span>schott</a>
+    <div class="right">
+    <div class="links">
+      <a href="#sobre" data-i18n="nav1">sobre</a>
+      <a href="#areas" data-i18n="nav2">áreas</a>
+      <a href="#projetos" data-i18n="nav3">projetos</a>
+      <a href="#contato" data-i18n="nav4">contato</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button></div>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div class="tag"><i></i><span data-i18n="tag">Ciência da Computação · UDESC</span></div>
+    <h1 data-i18n="h1">Do kernel ao céu:<br>código que coordena <em>enxames</em>.</h1>
+    <p class="lead" data-i18n="lead">Sou o Diogo, pesquisador de iniciação científica em enxames de drones. Gosto de sistemas que funcionam no mundo real: algoritmos descentralizados, programação de baixo nível e robôs de verdade.</p>
+    <div class="cta">
+      <a href="#projetos" class="btn primary" data-i18n="cta">ver projetos →</a>
+      <a href="https://github.com/Diogoschott" target="_blank" rel="noopener" class="btn">github.com/Diogoschott</a>
+    </div>
+  </div>
+  <div class="hint" data-i18n="hint">mova o mouse: você é um obstáculo para o enxame</div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 data-i18n="s1">Sobre</h2></div>
+    <div class="about reveal">
+      <div class="avatar"><img src="https://avatars.githubusercontent.com/u/163169099?v=4" alt="Foto de Diogo Schott"></div>
+      <div>
+        <p data-i18n="ab1">Estudante de <strong>Ciência da Computação na UDESC</strong>. Na iniciação científica, desenvolvo um sistema de <strong>busca de alvos com enxames de drones</strong>: cada drone decide sozinho para onde ir, troca informação só com os vizinhos ao alcance e usa um mapa de “feromônio” digital para não repetir áreas já exploradas.</p>
+        <p data-i18n="ab2">Antes disso trabalhei com <strong>eBPF/XDP</strong>, filtrando e limitando pacotes direto no kernel do Linux, e essa base de sistemas de baixo nível em C continua sendo o jeito como penso software.</p>
+        <div class="facts">
+          <div><b data-i18n="f1">Pesquisa</b><span data-i18n="f1v">Enxames de drones</span></div>
+          <div><b data-i18n="f2">Linguagens</b><span>C · Python · C++ · Java</span></div>
+          <div><b data-i18n="f3">Base</b><span>Santa Catarina, BR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-i18n="s2">Áreas de atuação</h2></div>
+    <div class="areas reveal">
+      <div class="area c1">
+        <div class="ico">◎ ◎ ◎</div>
+        <h3 data-i18n="a1">Robótica &amp; Enxames</h3>
+        <p data-i18n="a1p">Algoritmos descentralizados de coordenação, desvio de obstáculos e busca cooperativa, simulados e embarcados em Raspberry Pi.</p>
+        <div class="chips"><span class="chip">ROS 2</span><span class="chip">Python</span><span class="chip">Raspberry Pi</span><span class="chip">APF</span><span class="chip">pytest</span></div>
+      </div>
+      <div class="area c2">
+        <div class="ico">&gt;_</div>
+        <h3 data-i18n="a2">Sistemas de baixo nível</h3>
+        <p data-i18n="a2p">Processamento de pacotes no kernel com eBPF/XDP, estruturas de dados em C e arquitetura de computadores.</p>
+        <div class="chips"><span class="chip">C</span><span class="chip">eBPF</span><span class="chip">XDP</span><span class="chip">libbpf</span><span class="chip">Linux</span></div>
+      </div>
+      <div class="area c3">
+        <div class="ico">△ ▢</div>
+        <h3 data-i18n="a3">Gráficos, visão &amp; dados</h3>
+        <p data-i18n="a3p">Cenas 3D em OpenGL, visão computacional com OpenCV e aplicações com banco de dados relacional e NoSQL.</p>
+        <div class="chips"><span class="chip">OpenGL</span><span class="chip">OpenCV</span><span class="chip">C++</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2 data-i18n="s3">Projetos</h2></div>
+    <div class="filters reveal">
+      <button class="on" data-f="all" data-i18n="fall">todos</button>
+      <button data-f="pesquisa" data-i18n="cat1">pesquisa</button>
+      <button data-f="sistemas" data-i18n="cat2">sistemas</button>
+      <button data-f="grafica" data-i18n="cat3">gráficos &amp; visão</button>
+      <button data-f="software" data-i18n="cat4">software &amp; dados</button>
+    </div>
+
+    <div class="grid">
+      <article class="card featured reveal" data-cat="pesquisa">
+        <div class="top"><span class="cat" data-i18n="catF">pesquisa · destaque</span><span data-i18n="ongoing">2026 · em andamento</span></div>
+        <h3>Swarm Targets Search</h3>
+        <p data-i18n="p1">Busca de alvos (pessoas) em uma área usando um enxame de drones totalmente descentralizado. Cada drone mantém seu próprio mapa de feromônio, escolhe a célula menos explorada por perto, voa até ela, escaneia com a câmera e compartilha o que viu com os vizinhos ao alcance. O desvio de colisões e obstáculos fica com Campos Potenciais Artificiais (APF). O sistema já roda em simulação e em Raspberry Pi 4 com ROS 2.</p>
+        <div class="highlights">
+          <div><b>APF</b><span data-i18n="hl1">desvio de obstáculos</span></div>
+          <div><b data-i18n="hl2b">feromônio</b><span data-i18n="hl2">cobertura sem repetição</span></div>
+          <div><b>ROS 2</b><span data-i18n="hl3">nós na Raspberry Pi</span></div>
+        </div>
+        <div class="foot">
+          <div class="chips"><span class="chip">Python</span><span class="chip">ROS 2</span><span class="chip">Raspberry Pi 4</span><span class="chip" data-i18n="sim">simulação</span><span class="chip">pytest</span></div>
+          <a class="go" href="https://github.com/Diogoschott/Swarm-Targets-Search" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="pesquisa">
+        <div class="top"><span class="cat" data-i18n="cat1">pesquisa</span><span>2026</span></div>
+        <h3>Drone Swarm Connectivity</h3>
+        <p data-i18n="p2">Estudo de conectividade e roteamento de rede em enxames de drones, em ambientes com obstáculos dinâmicos, onde nem todo drone alcança todos os outros.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip" data-i18n="net">redes</span><span class="chip" data-i18n="sim">simulação</span><span class="chip" data-i18n="ic">IC</span></div>
+          <a class="go" href="https://github.com/Diogoschott/Drone-Swarm-Connectivity" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="sistemas">
+        <div class="top"><span class="cat" data-i18n="cat2">sistemas</span><span>2026</span></div>
+        <h3>eBPF / XDP no kernel</h3>
+        <p data-i18n="p3">Programas XDP em C que rodam direto no driver de rede: contadores de pacotes com filtro por IP e protocolo e um <em>rate limiter</em> por janela de tempo usando mapas hash com spin lock, com interfaces em espaço de usuário.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">C</span><span class="chip">eBPF</span><span class="chip">XDP</span><span class="chip">libbpf</span></div>
+          <a class="go" href="https://github.com/Diogoschott/Project-eBPF-XDP" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="sistemas">
+        <div class="top"><span class="cat" data-i18n="cat2">sistemas</span><span>2026</span></div>
+        <h3 data-i18n="t4">Compilador em Haskell → JVM</h3>
+        <p data-i18n="p4">Compilador completo para uma linguagem própria: análise léxica e sintática com Alex e Happy, análise semântica e geração de bytecode Java via assembler Jasmin.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">Haskell</span><span class="chip">Alex</span><span class="chip">Happy</span><span class="chip">Jasmin</span></div>
+          <span class="soon" data-i18n="soon">repositório em breve</span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="grafica">
+        <div class="top"><span class="cat" data-i18n="cat3">gráficos &amp; visão</span><span>2026</span></div>
+        <h3 data-i18n="t5">VAR — Impedimento 3D</h3>
+        <p data-i18n="p5">Reconstrução de um lance de futebol a partir de uma imagem: OpenCV extrai as posições e uma cena 3D em OpenGL moderno (shaders, GLM, câmera livre) mostra a linha de impedimento.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">C++</span><span class="chip">OpenGL</span><span class="chip">OpenCV</span><span class="chip">GLFW</span></div>
+          <a class="go" href="https://github.com/Diogoschott/Projeto_VAR_impedimento" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="grafica">
+        <div class="top"><span class="cat" data-i18n="cat3">gráficos &amp; visão</span><span>2026</span></div>
+        <h3 data-i18n="t6">Rastreio por Template Matching</h3>
+        <p data-i18n="p6">Rastreamento de objeto em sequência de 300 quadros comparando os seis métodos de template matching do OpenCV, com exportação dos resultados em CSV.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span></div>
+          <a class="go" href="https://github.com/Diogoschott/RastreioPIM" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="grafica">
+        <div class="top"><span class="cat" data-i18n="cat3">gráficos &amp; visão</span><span>2026</span></div>
+        <h3 data-i18n="t7">Cenas em OpenGL</h3>
+        <p data-i18n="p7">Modelagem de cenas 3D com OpenGL/GLUT: castelo com texturas carregadas via stb_image, robô articulado e boneco de neve, com iluminação e rotação interativa.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">C</span><span class="chip">OpenGL</span><span class="chip">GLUT</span></div>
+          <a class="go" href="https://github.com/Diogoschott/CGR_Projects" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="software">
+        <div class="top"><span class="cat" data-i18n="cat4">software &amp; dados</span><span>2026</span></div>
+        <h3 data-i18n="t8">Gestão de Campeonato</h3>
+        <p data-i18n="p8">Aplicação Java em camadas (Model, Bean, Controller) sobre PostgreSQL para gerenciar campeonatos, jogos, estádios, jogadores e o acompanhamento de lesões e fisioterapia.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">Java</span><span class="chip">PostgreSQL</span><span class="chip">JDBC</span></div>
+          <a class="go" href="https://github.com/Diogoschott/Projeto_Copa" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="software">
+        <div class="top"><span class="cat" data-i18n="cat4">software &amp; dados</span><span>2025–2026</span></div>
+        <h3 data-i18n="t9">Trabalhos da graduação</h3>
+        <p data-i18n="p9">Coletânea de trabalhos da UDESC: estruturas de dados em C, um assembler em Python para uma CPU projetada em aula, modelagem de bancos de dados e processamento de imagens.</p>
+        <div class="foot">
+          <div class="chips"><span class="chip">C</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Assembly</span></div>
+          <a class="go" href="https://github.com/Diogoschott/Trabalhos_Udesc" target="_blank" rel="noopener" data-i18n="repo">repositório ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:22px"><span class="sec-num">04</span></div>
+      <h2 data-i18n="c1">Vamos <em>conversar</em>?</h2>
+      <p data-i18n="c2">Aberto a oportunidades de pesquisa, estágio e projetos em robótica, sistemas distribuídos e programação de baixo nível.</p>
+    </div>
+    <div class="clist reveal">
+      <a href="https://github.com/Diogoschott" target="_blank" rel="noopener">GitHub <span>/Diogoschott ↗</span></a>
+      <a href="https://www.linkedin.com/in/https://www.linkedin.com/in/diogo-schott-do-amaral-4b19052b2/" target="_blank" rel="noopener">LinkedIn <span>/in/diogo-schott-do-amaral ↗</span></a>
+      <a href="mailto:diogo.schott.amaral@gmail.com">E-mail <span>diogo.schott.amaral@gmail.com</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Diogo Schott</span>
+    <span data-i18n="foot">· hospedado no GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Enxame no hero: agentes com APF simples + mapa de "feromônio" ---------- */
+(function(){
+  const cv = document.getElementById('swarm'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CELL = 46;
+  let W, H, cols, rows, pher, agents = [], mouse = {x:-9999, y:-9999};
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    cols = Math.ceil(W/CELL); rows = Math.ceil(H/CELL);
+    pher = new Float32Array(cols*rows);
+    const n = Math.min(26, Math.max(12, Math.floor(W/60)));
+    agents = Array.from({length:n}, () => ({
+      x: W*.55 + Math.random()*W*.4, y: Math.random()*H,
+      vx: 0, vy: 0, tx: 0, ty: 0
+    }));
+    agents.forEach(pickTarget);
+  }
+  function cellOf(x,y){ return [Math.max(0,Math.min(cols-1,Math.floor(x/CELL))), Math.max(0,Math.min(rows-1,Math.floor(y/CELL)))]; }
+  function pickTarget(a){
+    // escolhe a célula com menos feromônio numa vizinhança (como na pesquisa)
+    const [cx,cy] = cellOf(a.x,a.y); let best = Infinity, bx = cx, by = cy;
+    for(let k=0;k<14;k++){
+      const nx = Math.max(0,Math.min(cols-1,cx + Math.round((Math.random()-.5)*8)));
+      const ny = Math.max(0,Math.min(rows-1,cy + Math.round((Math.random()-.5)*8)));
+      const v = pher[ny*cols+nx] + Math.random()*.05;
+      if(v < best){ best = v; bx = nx; by = ny; }
+    }
+    a.tx = (bx+.5)*CELL; a.ty = (by+.5)*CELL;
+  }
+  function step(){
+    for(let i=0;i<pher.length;i++) pher[i] *= .996;
+    for(const a of agents){
+      let fx = a.tx - a.x, fy = a.ty - a.y; const d = Math.hypot(fx,fy) || 1;
+      fx = fx/d*.06; fy = fy/d*.06;
+      for(const b of agents){ if(b===a) continue;
+        const dx = a.x-b.x, dy = a.y-b.y, r = Math.hypot(dx,dy);
+        if(r < 36 && r > 0){ const k = (1/r - 1/36)*1.6; fx += dx/r*k; fy += dy/r*k; } }
+      const mx = a.x-mouse.x, my = a.y-mouse.y, mr = Math.hypot(mx,my);
+      if(mr < 130 && mr > 0){ const k = (1/mr - 1/130)*40; fx += mx/mr*k; fy += my/mr*k; }
+      a.vx = (a.vx + fx)*.94; a.vy = (a.vy + fy)*.94;
+      const sp = Math.hypot(a.vx,a.vy); if(sp > 1.6){ a.vx *= 1.6/sp; a.vy *= 1.6/sp; }
+      a.x += a.vx; a.y += a.vy;
+      const [cx,cy] = cellOf(a.x,a.y); pher[cy*cols+cx] = Math.min(1, pher[cy*cols+cx] + .02);
+      if(d < 10) pickTarget(a);
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+      const v = pher[y*cols+x];
+      if(v > .02){ ctx.fillStyle = `rgba(124,245,176,${v*.10})`; ctx.fillRect(x*CELL+1,y*CELL+1,CELL-2,CELL-2); }
+    }
+    ctx.strokeStyle = 'rgba(124,245,176,.045)'; ctx.lineWidth = 1; ctx.beginPath();
+    for(let x=0;x<=cols;x++){ ctx.moveTo(x*CELL+.5,0); ctx.lineTo(x*CELL+.5,H); }
+    for(let y=0;y<=rows;y++){ ctx.moveTo(0,y*CELL+.5); ctx.lineTo(W,y*CELL+.5); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(124,245,176,.16)'; ctx.beginPath();
+    for(let i=0;i<agents.length;i++) for(let j=i+1;j<agents.length;j++){
+      const a = agents[i], b = agents[j];
+      if(Math.hypot(a.x-b.x,a.y-b.y) < 120){ ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); }
+    }
+    ctx.stroke();
+    for(const a of agents){
+      ctx.fillStyle = '#7cf5b0'; ctx.beginPath(); ctx.arc(a.x,a.y,2.6,0,7); ctx.fill();
+      ctx.strokeStyle = 'rgba(124,245,176,.35)'; ctx.beginPath(); ctx.arc(a.x,a.y,7,0,7); ctx.stroke();
+    }
+    if(mouse.x > 0){ ctx.strokeStyle = 'rgba(245,200,108,.5)'; ctx.setLineDash([3,4]);
+      ctx.beginPath(); ctx.arc(mouse.x,mouse.y,40,0,7); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  function loop(){ step(); draw(); requestAnimationFrame(loop); }
+  addEventListener('resize', resize);
+  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX-r.left; mouse.y = e.clientY-r.top; });
+  cv.parentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+  resize();
+  if(reduce){ for(let i=0;i<400;i++) step(); draw(); } else loop();
+})();
+
+/* ---------- Idioma (PT / EN) ---------- */
+const EN = {
+  nav1:'about', nav2:'areas', nav3:'projects', nav4:'contact',
+  tag:'Computer Science · UDESC',
+  h1:'From kernel to sky:<br>code that coordinates <em>swarms</em>.',
+  lead:"I'm Diogo, an undergraduate researcher working on drone swarms. I like systems that work in the real world: decentralized algorithms, low-level programming and actual robots.",
+  cta:'see projects →',
+  hint:'move your mouse: you are an obstacle to the swarm',
+  s1:'About', s2:'Areas of work', s3:'Projects',
+  ab1:'<strong>Computer Science</strong> student at <strong>UDESC</strong> (Brazil). In my undergraduate research I am building a <strong>target search system for drone swarms</strong>: each drone decides on its own where to go, exchanges information only with neighbors in range and uses a digital “pheromone” map to avoid re-exploring areas.',
+  ab2:'Before that I worked with <strong>eBPF/XDP</strong>, filtering and rate-limiting packets inside the Linux kernel, and that low-level C background still shapes how I think about software.',
+  f1:'Research', f1v:'Drone swarms', f2:'Languages', f3:'Based in',
+  a1:'Robotics &amp; Swarms',
+  a1p:'Decentralized coordination, obstacle avoidance and cooperative search algorithms, simulated and deployed on Raspberry Pi.',
+  a2:'Low-level systems',
+  a2p:'In-kernel packet processing with eBPF/XDP, data structures in C and computer architecture.',
+  a3:'Graphics, vision &amp; data',
+  a3p:'3D scenes in OpenGL, computer vision with OpenCV and applications backed by relational and NoSQL databases.',
+  fall:'all', cat1:'research', cat2:'systems', cat3:'graphics &amp; vision', cat4:'software &amp; data',
+  catF:'research · featured', ongoing:'2026 · ongoing',
+  repo:'repository ↗', soon:'repository coming soon',
+  hl1:'obstacle avoidance', hl2b:'pheromone', hl2:'coverage without repeats', hl3:'nodes on Raspberry Pi',
+  sim:'simulation', net:'networking', ic:'research',
+  p1:'Searching an area for targets (people) with a fully decentralized drone swarm. Each drone keeps its own pheromone map, picks the least explored nearby cell, flies there, scans it with the camera and shares what it found with neighbors in range. Collision and obstacle avoidance is handled by Artificial Potential Fields (APF). The system already runs in simulation and on a Raspberry Pi 4 with ROS 2.',
+  p2:'A study of network connectivity and routing in drone swarms, in environments with dynamic obstacles where not every drone can reach every other one.',
+  p3:'XDP programs in C that run right at the network driver: packet counters filtered by IP and protocol, and a time-window <em>rate limiter</em> built on hash maps with spin locks, plus user-space interfaces.',
+  t4:'Haskell → JVM Compiler',
+  p4:'A full compiler for a custom language: lexing and parsing with Alex and Happy, semantic analysis and Java bytecode generation through the Jasmin assembler.',
+  t5:'VAR — 3D Offside',
+  p5:'Rebuilding a football play from a single image: OpenCV extracts the positions and a modern OpenGL 3D scene (shaders, GLM, free camera) draws the offside line.',
+  t6:'Template Matching Tracker',
+  p6:'Object tracking across a 300-frame sequence, comparing all six OpenCV template matching methods and exporting the results to CSV.',
+  t7:'OpenGL Scenes',
+  p7:'3D scene modeling with OpenGL/GLUT: a textured castle loaded with stb_image, an articulated robot and a snowman, with lighting and interactive rotation.',
+  t8:'Championship Manager',
+  p8:'Layered Java application (Model, Bean, Controller) on PostgreSQL to manage championships, matches, stadiums, players and injury and physiotherapy tracking.',
+  t9:'Coursework',
+  p9:'A collection of my UDESC coursework: data structures in C, a Python assembler for a CPU designed in class, database modeling and image processing.',
+  c1:"Let's <em>talk</em>?",
+  c2:'Open to research opportunities, internships and projects in robotics, distributed systems and low-level programming.',
+  foot:'handmade · hosted on GitHub Pages'
+};
+const META = {
+  pt:{title:'Diogo Schott — Ciência da Computação · UDESC', desc:'Portfólio de Diogo Schott: enxames de drones, sistemas de baixo nível (eBPF/XDP), computação gráfica e visão computacional.'},
+  en:{title:'Diogo Schott — Computer Science · UDESC', desc:'Portfolio of Diogo Schott: drone swarms, low-level systems (eBPF/XDP), computer graphics and computer vision.'}
+};
+const PT = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { PT[el.dataset.i18n] = el.innerHTML; });
+function setLang(lang){
+  const dict = lang === 'en' ? EN : PT;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if(v !== undefined) el.innerHTML = v; });
+  document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+  document.title = META[lang].title;
+  document.querySelector('meta[name="description"]').content = META[lang].desc;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem('lang'); } catch(e) {}
+setLang(saved || 'en');
+
+/* ---------- Filtros de projetos ---------- */
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); const f = b.dataset.f;
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+}));
+
+/* ---------- Revelar ao rolar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
